@@ -1,43 +1,85 @@
 // 1. IMPORTAÇÃO
-// Trazemos o pacote 'material', que contém as ferramentas visuais padrão do Google.
-// É como abrir uma caixa de ferramentas antes de começar a trabalhar.
 import 'package:flutter/material.dart';
 
 // 2. FUNÇÃO PRINCIPAL
-// O 'main' é a porta de entrada do aplicativo. O Dart sempre procura por essa função primeiro.
 void main() {
-  // O 'runApp' é uma função do Flutter que pega o nosso widget inicial e o desenha na tela.
   runApp(
-    // Passamos o 'AppWidget' e definimos o título obrigatório.
-    // Usamos 'const' aqui para otimizar a memória, já que este widget vai ser desenhado apenas uma vez.
     const AppWidget(title: 'Meu App'),
   );
 }
 
-// 3. ESTRUTURA DO WIDGET
-// Criamos nosso widget chamado 'AppWidget' que herda as características de um 'StatelessWidget'.
-// 'Stateless' significa 'Sem Estado': a interface dele é estática e não muda de dentro para fora depois de renderizada.
+// 3. ESTRUTURA DO WIDGET RAIZ (Sem Estado)
 class AppWidget extends StatelessWidget {
-  // Declaramos uma variável 'title' do tipo texto (String).
-  // A palavra 'final' significa que, após receber um valor na criação do widget, esse valor não pode mais ser alterado.
   final String title;
 
-  // 4. CONSTRUTOR
-  // É aqui que inicializamos a classe.
-  // 'super.key' repassa a chave de identificação única para o sistema do Flutter.
-  // 'required this.title' obriga quem for usar este widget a fornecer um texto, respeitando a regra de Null Safety.
   const AppWidget({super.key, required this.title});
 
-  // 5. CONSTRUÇÃO VISUAL (O MÉTODO BUILD)
-  // A anotação '@override' indica que estamos reescrevendo (sobrescrevendo) um método da classe original StatelessWidget.
-  // O método 'build' é obrigatório. É ele que diz ao Flutter o que deve aparecer na tela.
+  // 4. CONSTRUÇÃO VISUAL RAIZ
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      // Definimos o tema do app (como a cor primária vermelha que você colocou)
       theme: ThemeData(primaryColor: Colors.red),
-      home: Container(
-        child: Center(
-          child: Text('flutterando'))),
+      
+      // ATENÇÃO AQUI: Mudamos o 'home'. 
+      // Em vez de passar um Container fixo, agora passamos a nossa HomePage.
+      home: const HomePage(), 
+    );
+  }
+}
+
+// ==========================================
+// INÍCIO DA AULA DE ESTADO
+// ==========================================
+
+// 5. A CLASSE STATEFUL WIDGET
+// Esta classe é apenas a "casca". O trabalho dela é criar o estado onde as coisas realmente acontecem.
+class HomePage extends StatefulWidget {
+  const HomePage({super.key});
+
+  @override
+  State<HomePage> createState() {
+    // Retorna a classe de estado que vamos construir logo abaixo
+    return HomePageState();
+  }
+}
+
+// 6. A CLASSE DE ESTADO (AQUI COMEÇAVA O SEU CORTE: "class Hoem")
+// É aqui que a lógica acontece e as variáveis podem ser alteradas.
+class HomePageState extends State<HomePage> {
+  
+  // Criamos uma variável que pode mudar com o tempo
+  int contador = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    // Usamos o Scaffold para dar a estrutura de tela padrão do aplicativo
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Aula de Estado'),
+        backgroundColor: Colors.red, // Usa a cor que você definiu no tema
+      ),
+      
+      body: Center(
+        child: Text(
+          // Mostramos a palavra 'Flutterando' junto com o valor da nossa variável
+          'Flutterando: $contador', 
+          style: const TextStyle(fontSize: 30),
+        ),
+      ),
+      
+      // Criamos um botão flutuante padrão do Material Design
+      floatingActionButton: FloatingActionButton(
+        // O que acontece ao clicar no botão:
+        onPressed: () {
+          // O setState é o coração do StatefulWidget. 
+          // Ele avisa o Flutter para redesenhar a tela com o novo valor da variável.
+          setState(() {
+            contador++; // Soma 1 ao contador
+          });
+        },
+        child: const Icon(Icons.add), // Ícone de "+" no botão
+      ),
     );
   }
 }
